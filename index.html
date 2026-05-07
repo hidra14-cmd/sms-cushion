@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스나이퍼 SMS 가동</title>
+    <script>
+        window.onload = function() {
+            // URL 뒤에 붙은 ?num=번호 파라미터를 낚아챔
+            var urlParams = new URLSearchParams(window.location.search);
+            var num = urlParams.get('num');
+            
+            if (num) {
+                // 아이폰, 안드로이드 환경에 맞춰 문자 앱 강제 호출
+                var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+                if (/android/i.test(userAgent)) {
+                    window.location.href = "sms:" + num; 
+                } else if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                    window.location.href = "sms://" + num;
+                } else {
+                    window.location.href = "sms:" + num;
+                }
+            } else {
+                document.body.innerHTML = "번호 파라미터가 없습니다.";
+            }
+        };
+    </script>
+</head>
+<body style="background-color: #1a1a1a; color: #00ff00; text-align: center; margin-top: 40%; font-size: 24px; font-weight: bold;">
+    🚀 문자 앱으로 즉시 연결 중...<br>
+    <span style="font-size: 14px; color: gray;">(화면이 넘어가지 않으면 브라우저 팝업 차단을 해제하세요)</span>
+</body>
+</html>
